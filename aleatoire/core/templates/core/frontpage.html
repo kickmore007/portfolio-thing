@@ -1,0 +1,157 @@
+{% extends 'core/base.html' %} {% load static %} {% block content %}
+<!-- HERO SECTION -->
+<section class="w-full px-1 py-4">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 text-xl h-auto sm:h-full">
+        <div class="relative overflow-hidden group">
+            <img src="{% static 'imgs/hero-liz.jpeg' %}" class="w-full h-[35vh] sm:h-full object-cover transition-all duration-1000 group-hover:brightness-75">
+            <a href="{% url 'product' slug='elizabeth-tower' %}" class="absolute inset-5 text-white underline">Elizabeth Tower</a>
+        </div>
+
+        <div class="relative overflow-hidden group">
+            <img src="{% static 'imgs/hero-pn.jpeg' %}" class="w-full h-[35vh] sm:h-full object-cover transition-all duration-1000 group-hover:brightness-75">
+            <a href="{% url 'shop' %}?category=music" class="absolute inset-5 text-white underline">Shop Music</a>
+        </div>
+        
+        <div class="relative overflow-hidden group">
+            <img src="{% static 'imgs/hero-wc.jpeg' %}" class="w-full h-[35vh] sm:h-full object-cover object-top sm:object-center transition-all duration-1000 group-hover:brightness-75">
+            <a href="{% url 'product' slug='world-cup' %}" class="absolute inset-5 text-white underline">World Cup</a>
+        </div>
+    </div>
+</section>
+
+<!-- LARGE TEXT SECTION -->
+<section class="border-2 border-black p-2 sm:p-10 text-[5em] sm:text-[10em] text-black leading-tight largetext">
+    <div>
+        <h1 class="reveal-type" data-bg-color="#ffffff" data-fg-color="black">PRODUCTS YOU CAN'T FIND ANYWHERE ELSE</h1>
+    </div>
+</section>
+
+<!-- FEATURED PRODUCT SECTION -->
+<section class="flex items-center justify-center w-full p-1">
+    <div class="relative overflow-hidden h-full group">
+        <img src="{% static 'imgs/hero-clouded.png' %}" class="w-full h-[70] object-cover transition-all duration-1000 group-hover:brightness-75">
+        <a href="{% url 'product' slug='clouded-leopard' %}" class="absolute inset-5 text-white text-xl sm:text-3xl underline">Clouded Leopard</a>
+        <p class="absolute inset-5 mt-10 text-sm sm:text-lg text-white">Adopt an endangered Clouded Leopard through WWF</p>
+    </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="py-10 bg-white">
+    <div class="relative overflow-hidden bg-[#ff0000] text-white text-xl md:text-6xl flex items-center justify-center">
+        <span class="marquee-text whitespace-nowrap">
+            SHOP THE LATEST GOODS, LATEST ARRIVALS, NEW PRODUCTS, RECENT ACQUISITIONS, FRESH STOCK, NOVELTIES, CURRENT SELECTION, NEWEST ITEMS, BRAND NEW STOCK, JUST IN
+        </span>
+    </div>
+
+    <div class="max-w-6xl mx-auto py-2 px-6 xl:px-0">
+        <div class="products flex flex-wrap -mx-6"> 
+            {% for product in products|slice:":4" %}
+                {% include 'product/partials/product_list_item.html' %}
+            {% endfor %}
+        </div>
+        <div class="text-center">
+            <a class="inline-block mt-10 p-4 w-2/3 text-black border-2 border-black bg-white hover:bg-black hover:text-white transition-all duration-500" href="{% url 'shop' %}">View All</a>
+        </div>
+    </div>   
+    
+    <div class="relative overflow-hidden bg-[#ff0000] text-white text-xl md:text-6xl flex items-center justify-center">
+        <span class="marquee-text-reverse whitespace-nowrap">
+            SHOP THE LATEST GOODS, LATEST ARRIVALS, NEW PRODUCTS, RECENT ACQUISITIONS, FRESH STOCK, NOVELTIES, CURRENT SELECTION, NEWEST ITEMS, BRAND NEW STOCK, JUST IN
+        </span>
+    </div>
+    
+</section>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://unpkg.com/split-type"></script>
+<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+            
+<script>
+    gsap.registerPlugin(ScrollTrigger)
+
+    const splitTypes = document.querySelectorAll('.reveal-type')
+
+    splitTypes.forEach((char,i) => {
+
+    const bg = char.dataset.bgColor
+    const fg = char.dataset.fgColor
+
+    const text = new SplitType(char, { types: 'words'})
+
+    gsap.fromTo(text.words, 
+        {
+            color: bg,
+            y: 15,
+        },
+        {
+
+            y: 0,
+            color: fg,
+            duration: 0.7,
+            stagger: 0.3,
+            scrollTrigger: {
+                trigger: char,
+                start: 'top 80%',
+                end: 'top 20%',
+                scrub: true,
+                markers: false,
+                toggleActions: 'play play reverse reverse'
+            }
+    })
+    })
+
+    const marqueeText = document.querySelector('.marquee-text');
+
+    if (marqueeText) {
+    // Create the scroll-triggered marquee animation
+        gsap.fromTo(marqueeText, {
+            x: '0%' // Start with text visible at the beginning
+        }, {
+            x: '-33%', // Move left as you scroll
+            ease: 'none',
+            scrollTrigger: {
+                trigger: marqueeText.parentElement, 
+                start: 'top bottom',
+                end: 'bottom top', 
+                scrub: 2, // Smooth movement
+                markers: false
+            }
+        });
+    }
+
+    const marqueeTextReverse = document.querySelector('.marquee-text-reverse');
+
+    if (marqueeTextReverse) {
+    // Create the scroll-triggered marquee animation
+        gsap.fromTo(marqueeTextReverse, {
+            x: '0%' // Start with text visible at the beginning
+        }, {
+            x: '33%', // Move left as you scroll
+            ease: 'none',
+            scrollTrigger: {
+                trigger: marqueeTextReverse.parentElement, 
+                start: 'top bottom',
+                end: 'bottom top', 
+                scrub: 1, // Smooth movement
+                markers: false
+            }
+        });
+    }
+
+    const lenis = new Lenis()
+    
+    lenis.on('scroll', (e) => {
+    console.log(e)
+    })
+    
+    function raf(time) {
+    lenis.raf(time)
+    requestAnimationFrame(raf)
+    }
+    
+    requestAnimationFrame(raf)
+    
+</script>
+{% endblock %}

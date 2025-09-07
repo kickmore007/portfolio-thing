@@ -1,0 +1,38 @@
+.link-underline {
+    position: relative;
+    display: inline-block;
+}
+
+.link-underline::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: currentColor;
+    transition: width 0.3s ease;
+}
+
+.link-underline:hover::after {
+    width: 100%;
+}
+
+.invis {
+    opacity: 0;
+    filter: blur(5px);
+    transition: all 1s;
+}
+
+.show {
+    filter: blur(0);
+    opacity: 1;
+}
+
+.no-select {
+    user-select: none; /* Prevent text selection */
+    pointer-events: none; /* Disable interactions with the image */
+}
+
+
+

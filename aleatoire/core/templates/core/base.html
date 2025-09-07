@@ -1,0 +1,109 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALÉATOIRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Asset&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'animations.css' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'imgs/favicon.png' %}" >
+    <script defer src="{% static 'app.js' %}"></script> 
+
+</head>
+<body class="m-0 p-0 bg-white min-h-screen">
+    <nav class="sticky top-0 w-full flex flex-col items-center p-6 z-50 bg-white shadow-md sm:flex-row sm:justify-between">
+        <a class="strong-tilt-move-shake text-white invert hover:invert-0 hover:scale-110 transition-all duration-500 mt-4" style="font-family: Asset, serif;" 
+        href="{% url 'frontpage' %}">
+        <img class="pb-1" src="{% static 'imgs/logo.png' %}">
+        </a> 
+
+        <div class="flex flex-col items-center sm:flex-row sm:gap-6 text-xl mt-4">
+
+            <a href="{% url 'myaccount' %}" class="text-white mix-blend-difference text-md">[<span class="link-underline">MY ACCOUNT</span>]</a>
+            <a href="{% url 'shop' %}" class="text-white mix-blend-difference text-md">[<span class="link-underline">SHOP</span>]</a>
+
+            <div
+                hx-get="{% url 'hx_menu_cart' %}"
+                hx-trigger="update-menu-cart from:body"
+                hx-swap="innerHTML"
+            >
+                {% include 'cart/menu_cart.html' %}
+            </div>
+
+            <div class="text-sm m-2 sm:absolute sm:right-1 sm:top-1">
+
+                {% if request.user.is_authenticated %}
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">[<span class="link-underline">LOGOUT</span>]</button>
+                </form>
+                {% else %}
+                <div class=" bg-black text-white pl-1 pr-1">
+                    <a class="link-underline" href="{% url 'signup' %}">[<span class="link-underline">SIGNUP</span>]</a>
+                    <span>/</span>
+                    <a href="{% url 'login' %}">[<span class="link-underline">LOGIN</span>]</a>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </nav>     
+ 
+    <main>
+        <script src="{% static 'locomotive-scroll/dist/locomotive-scroll.min.js' %}"></script>
+
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+    <footer class="bg-black relative h-[25em] pt-20 -mb-1">
+        <p class="absolute block text-white right-1 top-1 text-lg sm:text-5xl">[a].</p>
+        <p class="absolute block text-white bottom-1 right-2">copyright © 2025 aléatoire inc. all rights reserved</p>
+        <div class="grid grid-cols-3 h-full w-5/6 sm:w-1/2 text-white text-xs md:text-xl lg:text-2xl mx-10">
+            <div>
+                <h3 class="underline mb-4 font-bold">MENU</h3>
+                <ul class="space-y-2">
+                    <li>[<a href="{% url 'frontpage' %}" class="link-underline">home</a>]</li>
+                    <li>[<a href="{% url 'myaccount' %}" class="link-underline">my account</a>]</li>
+                    <li>[<a href="{% url 'shop' %}" class="link-underline">shop</a>]</li>
+                <li>[<a href="{% url 'cart' %}" class="link-underline">bag</a>]</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="underline mb-4 font-bold">FEATURED</h3>
+                <ul class="space-y-2">
+                    <li>[<a href="{% url 'product' slug='elizabeth-tower' %}" class="link-underline">elizabeth-tower</a>]</li>
+                    <li>[<a href="{% url 'product' slug='world-cup' %}" class="link-underline">world-cup</a>]</li>
+                    <li>[<a href="{% url 'product' slug='sam' %}" class="link-underline">sam</a>]</li>
+                    <li>[<a href="{% url 'product' slug='clouded-leopard' %}" class="link-underline">clouded-leopard</a>]</li>
+
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="underline mb-4 font-bold">CONTACT US</h3>
+                <ul class="space-y-2">
+                    <li>[<a href="mailto:cstead@waverley.nsw.edu.au" class="link-underline">mail</a>]</li>
+                    <li>[<a href="tel:(02) 9369 0600" class="link-underline">(02) 9369 0600</a>]</li>
+                    <li>[<a href="https://www.instagram.com/waverleycollege/?hl=en" target="_blank" class="link-underline">instagram</a>]</li>
+                    <li>[<a href="https://x.com/waverleycollege?lang=en" target="_blank" class="link-underline">twitter</a>]</li>
+                </ul>
+            </div>
+
+
+        </div>
+
+    </footer>
+
+    <script src="https://unpkg.com/htmx.org@1.7.0"></script>
+    
+</body>
+</html>

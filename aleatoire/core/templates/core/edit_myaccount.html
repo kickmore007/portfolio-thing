@@ -1,0 +1,83 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto p-6">
+
+
+
+    <h1 class="mb-5 text-3xl">Edit Account</h1>
+
+    <form method="post" action="." class="space-y-3">
+        {% csrf_token %}
+        
+        <!-- Display form errors at the top -->
+        {% if form.errors %}
+            <div class="mb-4 p-4 bg-red-100 border border-red-400 rounded-md">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <div class="text-red-700 text-sm mb-1">
+                            <strong>{{ field.label }}:</strong> {{ error|escape }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+                
+                {% for error in form.non_field_errors %}
+                    <div class="text-red-700 text-sm mb-1">
+                        {{ error|escape }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="mb-4">
+            <label>First Name</label>
+            <input
+              type="text"
+              name="first_name"
+              value="{{ form.first_name.value|default:request.user.first_name }}"
+              class="w-full p-2 focus:outline-none border-[1px] border-black {% if form.first_name.errors %}border-red-500{% endif %}"
+              required
+            />
+        </div>
+
+        <div class="mb-4">
+            <label>Last Name</label>
+            <input
+              type="text"
+              name="last_name"
+              value="{{ form.last_name.value|default:request.user.last_name }}"
+              class="w-full p-2 focus:outline-none border-[1px] border-black {% if form.last_name.errors %}border-red-500{% endif %}"
+              required
+            />
+        </div>
+
+        <div class="mb-4">
+            <label>Username</label>
+            <input
+              type="text"
+              name="username"
+              value="{{ form.username.value|default:request.user.username }}"
+              class="w-full p-2 focus:outline-none border-[1px] border-black {% if form.username.errors %}border-red-500{% endif %}"
+              required
+            />
+        </div>
+
+        <div class="mb-4">
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              value="{{ form.email.value|default:request.user.email }}"
+              class="w-full p-2 focus:outline-none border-[1px] border-black {% if form.email.errors %}border-red-500{% endif %}"
+              required
+            />
+        </div>
+
+        <button class="flex justify-center w-full mx-auto mt-4">
+            <p class="inline-block w-full p-2 text-black border-2 border-black bg-white hover:bg-black hover:text-white transition-all duration-500">Submit</p>
+        </button>
+    </form>
+</div>
+
+{% endblock %}

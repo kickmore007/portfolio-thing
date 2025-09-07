@@ -1,0 +1,181 @@
+{% extends 'core/base.html' %} {% load static %} {% block content %}
+
+<div class="mx-auto flex min-h-screen">
+
+  <div class="bg-white text-md sm:text-lg px-4 py-10 flex-1 w-full md:w-1/2">
+    <form method="post" action="." class="w-full sm:w-3/4">
+      {% csrf_token %}
+      
+      <!-- Display form errors at the top -->
+      {% if form.errors %}
+        <div class="mb-4 p-4 bg-red-100 border border-red-400 rounded-md">
+          {% for field in form %}
+            {% for error in field.errors %}
+              <div class="text-red-700 text-sm mb-1">
+                <strong>{{ field.label }}:</strong> {{ error|escape }}
+              </div>
+            {% endfor %}
+          {% endfor %}
+          
+          {% for error in form.non_field_errors %}
+            <div class="text-red-700 text-sm mb-1">
+              {{ error|escape }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div>
+        <input
+          type="text"
+          name="username"
+          value="{{ form.username.value|default:'' }}"
+          class="w-full pt-3 mt-1 focus:outline-none border-b-[1px] border-b-black {% if form.username.errors %}border-b-red-500{% endif %}"
+          required
+        />
+        <label>Username</label>
+      </div>
+      
+      <div>
+        <input
+          type="text"
+          name="first_name"
+          value="{{ form.first_name.value|default:'' }}"
+          class="w-full pt-3 mt-1 focus:outline-none border-b-[1px] border-b-black {% if form.first_name.errors %}border-b-red-500{% endif %}"
+          required
+        />
+        <label>First Name</label>
+      </div>
+
+      <div>
+        <input
+          type="text"
+          name="last_name"
+          value="{{ form.last_name.value|default:'' }}"
+          class="w-full pt-3 mt-1 focus:outline-none border-b-[1px] border-b-black {% if form.last_name.errors %}border-b-red-500{% endif %}"
+          required
+        />
+        <label>Last Name</label>
+      </div>
+
+      <div>
+        <input
+          type="email"
+          name="email"
+          value="{{ form.email.value|default:'' }}"
+          class="w-full pt-3 mt-1 focus:outline-none border-b-[1px] border-b-black {% if form.email.errors %}border-b-red-500{% endif %}"
+          required
+        />
+        <label>Email</label>
+      </div>
+      
+      <div class="flex space-x-6">
+        <div class="w-1/2">
+          <input
+            type="password"
+            name="password1"
+            class="w-full pt-3 mt-1 focus:outline-none border-b-[1px] border-b-black {% if form.password1.errors %}border-b-red-500{% endif %}"
+            required
+          />
+          <label>Password</label>
+        </div>
+
+        <div class="w-1/2">
+          <input
+            type="password"
+            name="password2"
+            class="w-full pt-3 mt-1 focus:outline-none border-b-[1px] border-b-black {% if form.password2.errors %}border-b-red-500{% endif %}"
+            required
+          />
+          <label>Repeat Password</label>
+        </div>
+      </div>
+
+      <div id="password-warnings" class="mb-4 p-4 bg-orange-100 border border-orange-400 rounded-md hidden">
+        <ul id="password-errors" class="text-orange-700 text-sm"></ul>
+      </div>
+
+      <div id="password-match-warning" class="mb-4 p-4 bg-orange-100 border border-orange-400 rounded-md hidden">
+        <p class="text-orange-700 text-sm">Passwords do not match.</p>
+      </div>
+
+      <script>
+        const password1 = document.querySelector('input[name="password1"]');
+        const password2 = document.querySelector('input[name="password2"]');
+        const matchWarning = document.getElementById("password-match-warning");
+        const passwordWarnings = document.getElementById("password-warnings");
+        const errorList = document.getElementById("password-errors");
+
+        function validatePassword() {
+          const password = password1.value;
+          const errors = [];
+
+          if (password.length < 8) {
+            errors.push("Password must have at least 8 characters");
+          }
+          if (!/[A-Z]/.test(password)) {
+            errors.push("Password must contain at least one uppercase letter");
+          }
+          if (!/[a-z]/.test(password)) {
+            errors.push("Password must contain at least one lowercase letter");
+          }
+          if (!/[0-9]/.test(password)) {
+            errors.push("Password must contain at least one number");
+          }
+          if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+            errors.push("Password must contain at least one special character");
+          }
+
+          // Display errors
+          if (errors.length > 0) {
+            errorList.innerHTML = errors.map((e) => `<li>${e}</li>`).join("");
+            passwordWarnings.classList.remove("hidden");
+            password1.classList.add("border-b-orange-500");
+            password1.classList.remove("border-b-green-500");
+          } else {
+            passwordWarnings.classList.add("hidden");
+            password1.classList.remove("border-b-orange-500");
+            password1.classList.add("border-b-green-500");
+          }
+        }
+
+        function checkPasswordMatch() {
+          if (password2.value === "") {
+            matchWarning.classList.add("hidden");
+            password2.classList.remove("border-b-orange-500", "border-b-green-500");
+            return;
+          }
+
+          if (password1.value !== password2.value) {
+            matchWarning.classList.remove("hidden");
+            password2.classList.add("border-b-orange-500");
+            password2.classList.remove("border-b-green-500");
+          } else {
+            matchWarning.classList.add("hidden");
+            password2.classList.remove("border-b-orange-500");
+            password2.classList.add("border-b-green-500");
+          }
+        }
+
+        password1.addEventListener("input", () => {
+          validatePassword();
+          checkPasswordMatch();
+        });
+
+        password2.addEventListener("input", checkPasswordMatch);
+      </script>
+
+      <button class="flex justify-center w-full mx-auto mt-4">
+        <p class="inline-block w-full p-4 text-black border-2 border-black bg-white hover:bg-black hover:text-white transition-all duration-500">Sign Up.</p>
+      </button>
+    </form>
+    <a href="{% url 'login' %}" class="text-black underline">Already have an account? Log in.</a>
+  </div>
+
+  <div class="md:w-1/2 bg-black relative">
+    <p class="opacity-0 md:opacity-100 absolute text-white z-10 top-0 right-1 text-9xl font-thin">SIGN UP</p>
+  </div>
+
+</div>
+
+{% endblock %}

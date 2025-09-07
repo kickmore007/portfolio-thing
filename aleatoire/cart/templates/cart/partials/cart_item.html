@@ -1,0 +1,45 @@
+{% if item %}
+    <div class="sm:border-0 border-black border-2 p-3 sm:p-0 product mb-6 sm:flex pr-6" id="cart-item-{{ item.product.id }}">
+
+        <img class="sm:w-1/4" src="{{ item.product.get_thumbnail }}">
+
+        <div class="sm:w-3/4 pl-6 mt-5">
+            <div class="flex justify-between">
+                <a href="#" class="text-sm sm:text-lg">{{ item.product.name }}</a>
+
+                <span class="text-sm sm:text-lg">AUD {{ item.total_price }}</span>
+            </div>
+
+
+            <div class="quantity mt-6 flex items-center">
+                <a 
+                    class="cursor-pointer flex p-2 border-black border-2 border-r-0 hover:bg-red-600 hover:text-white transition-all duration-500"
+                    hx-get="{% url 'update_cart' item.product.id 'decrement' %}"
+                    hx-target="#cart-item-{{ item.product.id }}"
+                    hx-swap="outerHTML"
+                >-</a>
+                
+                <span class="flex pt-2 pb-2 pl-4 pr-4 border-black border-2">{{ item.quantity }}</span>
+
+                <a 
+                    class="cursor-pointer flex p-2 border-black border-2 border-l-0 hover:bg-green-600 hover:text-white transition-all duration-500"
+                    hx-get="{% url 'update_cart' item.product.id 'increment' %}"
+                    hx-target="#cart-item-{{ item.product.id }}"
+                    hx-swap="outerHTML"
+                >+</a>
+
+                <a
+                    class="cursor-pointer inline-block px-3.5 py-2 ml-4 border-black border-2 hover:text-white hover:bg-red-600 transition-all duration-500"
+                    hx-get="{% url 'update_cart' item.product.id 'remove' %}"
+                    hx-target="#cart-item-{{ item.product.id }}"
+                    hx-swap="outerHTML"
+                >
+                X
+            </a>
+            </div>
+
+
+        </div>
+
+    </div>
+{% endif %}

@@ -1,0 +1,101 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="max-w-6xl mx-auto flex flex-wrap py-6 px-6 xl:px-0">
+    <div class="images w-full mb-6 lg:mb-0 lg:w-3/5">
+        <img 
+            class="" 
+            src="{% if product.image %}{{ product.image.url }}{% else %}https://via.placeholder.com/240x240x.jpg{% endif %}"
+        
+            >
+    </div>
+
+    <div class="information w-full lg:w-2/5 lg:p-6">
+        <h1 class="text-2xl mt-28">{{ product.name }}</h1>
+
+        <p class="mt-1 text-gray-400">AUD {{ product.get_display_price }} </p>
+
+        <p class="mt-1 text-gray-400">Rating: {{ product.get_rating }}</p>
+
+        {% if product.description %}
+            <p class="mt-1 text-gray-700 whitespace-pre-line">
+                {{ product.description }}
+            </p>
+        {% endif %}
+
+        {% if product.is_in_stock %}
+            <div class="inline-block strong-tilt-move-shake text-white bg-black mt-6">
+                <a 
+                    href="#"
+                    class="flex px-3 py-2"
+                    hx-get="{% url 'update_cart' product.id 'increment' %}"
+                    hx-target="#menu-cart-button"
+                    hx-swap="outerHTML"
+                >
+                    add to bag
+                </a>
+            </div>
+        {% else %}
+            <div class="inline-block text-white bg-gray-400 mt-6 cursor-not-allowed">
+                <span class="flex px-3 py-2">
+                    add to bag
+                </span>
+            </div>
+        {% endif %}
+        <div class="stock-info my-1">
+            {% if product.is_in_stock %}
+              <span class="text-green-600 font-semibold text-sm uppercase">
+                ({{ product.stock }} in stock.)
+              </span>
+            {% else %}
+              <span class="text-red-600 font-semibold text-sm uppercase">
+                Out of Stock
+              </span>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="w-full mt-6">
+        <h2 class="text-xl">Leave a Review</h2>
+    
+        {% if request.user.is_authenticated %}
+        <form method="post" action="." class="p-7 my-4 border-[1px] border-black">
+            {% csrf_token %}
+        
+            <div>
+                <label>Rating</label><br>
+                <select name="rating" class="p-2 border-[1px] border-black ">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5" selected>5</option>
+                </select>
+            </div>
+        
+            <div>
+                <label>Comment</label><br>
+                <textarea name="content" class="w-1/2 p-2 border-[1px] border-black"></textarea>
+            </div>
+        
+            <div>
+                <button 
+                    class="p-2 mt-4 border-black border-[1px] hover:bg-black hover:text-white transition-all duration-500">Submit</button>
+            </div>
+        </form>
+        {% endif %}
+
+        <h2 class="text-xl">Reviews</h2>
+
+        {% for review in product.reviews.all %}
+            <div class="p-7 my-6 border-[1px] border-black">
+                <strong>Rating:</strong> {{ review.rating }}/5<br>
+                <strong>Comment:</strong><br>
+                {{ review.content }}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
